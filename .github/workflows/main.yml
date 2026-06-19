@@ -1,0 +1,15 @@
+name: Windows-Server-Fast
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Connect Tailscale
+        uses: tailscale/github-action@v2
+        with:
+          authkey: ${{ secrets.TAILSCALE_AUTH_KEY }}
+      - name: Keep Alive
+        run: |
+          echo "Server is running! You can connect now."
+          loop { Start-Sleep -Seconds 60 }
